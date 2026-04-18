@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – BlueMart</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    .step-bar { display:flex;align-items:center;gap:0;margin-bottom:40px; }
+    .step { display:flex;align-items:center;gap:10px; }
+    .step-circle { width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid var(--border);background:white;transition:var(--transition); }
+    .step.active .step-circle { background:var(--primary);border-color:var(--primary);color:white; }
+    .step.done .step-circle { background:#16a34a;border-color:#16a34a;color:white; }
+    .step-label { font-size:13px;font-weight:600;color:var(--text-muted); }
+    .step.active .step-label,.step.done .step-label { color:var(--text); }
+    .step-line { flex:1;height:2px;background:var(--border);margin:0 16px; }
+    .card-number-row { display:grid;grid-template-columns:1fr 80px 80px;gap:12px; }
+    .success-modal { position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(8px);display:none; }
+    .success-modal.show { display:flex; }
+    .success-card { background:white;border-radius:var(--radius-xl);padding:48px;text-align:center;max-width:400px;animation:slideInToast .4s cubic-bezier(.22,1,.36,1); }
+    .success-icon { width:80px;height:80px;background:linear-gradient(135deg,#16a34a,#22c55e);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+      <span class="nav-logo-text">BlueMart</span>
+    </a>
+    <a href="cart.html" class="nav-cart-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <span class="cart-badge">0</span>
+    </a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1 class="page-header-title">Checkout</h1>
+  <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</div>
+</div>
+
+<section class="section" style="padding-top:40px;">
+  <div class="section-inner">
+
+    <!-- STEP BAR -->
+    <div class="step-bar" style="max-width:600px;margin:0 auto 48px;">
+      <div class="step done">
+        <div class="step-circle">✓</div>
+        <div class="step-label">Cart</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <div class="step-label">Address</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step active">
+        <div class="step-circle">3</div>
+        <div class="step-label">Payment</div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <div class="step-label">Confirm</div>
+      </div>
+    </div>
+
+    <div class="checkout-layout">
+      <!-- LEFT: FORMS -->
+      <div>
+        <!-- ADDRESS -->
+        <div class="checkout-card">
+          <div class="checkout-card-title">📍 Delivery Address</div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" placeholder="Raj"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" placeholder="Sharma"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <input type="tel" class="form-input" placeholder="+91 98765 43210"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="raj@example.com"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address Line 1</label>
+            <input type="text" class="form-input" placeholder="House no., Building, Street…"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address Line 2 (Optional)</label>
+            <input type="text" class="form-input" placeholder="Area, Landmark…"/>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" class="form-input" placeholder="Mumbai"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">PIN Code</label>
+              <input type="text" class="form-input" placeholder="400001"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">State</label>
+            <select class="form-select">
+              <option>Select State</option>
+              <option>Maharashtra</option>
+              <option>Delhi</option>
+              <option>Karnataka</option>
+              <option>Tamil Nadu</option>
+              <option>Gujarat</option>
+              <option>Rajasthan</option>
+              <option>West Bengal</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PAYMENT -->
+        <div class="checkout-card">
+          <div class="checkout-card-title">💳 Payment Method</div>
+
+          <div class="payment-option selected" onclick="selectPayment(this,'upi')">
+            <div class="payment-option-icon">📱</div>
+            <div>
+              <div class="payment-option-label">UPI Payment</div>
+              <div class="payment-option-sub">Google Pay, PhonePe, BHIM, Paytm</div>
+            </div>
+          </div>
+          <div id="upiSection" style="background:var(--bg);border-radius:var(--radius-md);padding:20px;margin-bottom:12px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">UPI ID</label>
+              <input type="text" class="form-input" placeholder="yourname@upi"/>
+            </div>
+          </div>
+
+          <div class="payment-option" onclick="selectPayment(this,'card')">
+            <div class="payment-option-icon">💳</div>
+            <div>
+              <div class="payment-option-label">Credit / Debit Card</div>
+              <div class="payment-option-sub">Visa, Mastercard, RuPay, Amex</div>
+            </div>
+          </div>
+          <div id="cardSection" style="display:none;background:var(--bg);border-radius:var(--radius-md);padding:20px;margin-bottom:12px;">
+            <div class="form-group">
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-input" placeholder="1234 5678 9012 3456"/>
+            </div>
+            <div class="card-number-row">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Cardholder Name</label>
+                <input type="text" class="form-input" placeholder="Name on card"/>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Expiry</label>
+                <input type="text" class="form-input" placeholder="MM/YY"/>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">CVV</label>
+                <input type="password" class="form-input" placeholder="•••"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-option" onclick="selectPayment(this,'cod')">
+            <div class="payment-option-icon">💵</div>
+            <div>
+              <div class="payment-option-label">Cash on Delivery</div>
+              <div class="payment-option-sub">Pay when you receive your order</div>
+            </div>
+          </div>
+
+          <div class="payment-option" onclick="selectPayment(this,'netbanking')">
+            <div class="payment-option-icon">🏦</div>
+            <div>
+              <div class="payment-option-label">Net Banking</div>
+              <div class="payment-option-sub">All major Indian banks supported</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div>
+        <div class="cart-summary" style="margin-bottom:20px;">
+          <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);">Order Summary</div>
+          <div id="orderItems" style="margin-bottom:20px;"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="summSubtotal">₹0</span></div>
+          <div class="summary-row"><span>Shipping</span><span style="color:#16a34a;">FREE</span></div>
+          <div class="summary-row"><span>GST (18%)</span><span id="summGst">₹0</span></div>
+          <div class="summary-total"><span>Total Amount</span><span id="summTotal" style="color:var(--primary);">₹0</span></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px;font-size:16px;" onclick="placeOrder()">
+            🎉 Place Order
+          </button>
+          <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px;">By placing your order you agree to our Terms & Conditions</p>
+        </div>
+
+        <div style="background:linear-gradient(135deg,rgba(0,162,240,0.08),rgba(94,193,241,0.08));border-radius:var(--radius-md);padding:20px;border:1px solid rgba(0,162,240,0.15);">
+          <div style="font-weight:700;font-size:14px;margin-bottom:12px;color:var(--primary);">🎁 Your Benefits</div>
+          <div style="font-size:13px;line-height:1.8;color:var(--text-muted);">
+            ✅ Free shipping on this order<br/>
+            ✅ 7-day hassle-free returns<br/>
+            ✅ 1 year product warranty<br/>
+            ✅ 24/7 customer support
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h2 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:12px;">Order Placed!</h2>
+    <p style="color:var(--text-muted);margin-bottom:8px;">Your order has been confirmed.</p>
+    <p style="color:var(--text-muted);margin-bottom:28px;font-size:14px;">Order ID: <strong style="color:var(--text);">#BM2025<span id="orderId"></span></strong></p>
+    <p style="color:var(--text-muted);font-size:13px;margin-bottom:28px;">Estimated delivery: <strong>2-3 Business Days</strong></p>
+    <a href="../index.html" class="btn btn-primary" style="width:100%;justify-content:center;">Continue Shopping</a>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+  let selectedPayment = 'upi';
+
+  function selectPayment(el, type) {
+    selectedPayment = type;
+    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('upiSection').style.display = type === 'upi' ? 'block' : 'none';
+    document.getElementById('cardSection').style.display = type === 'card' ? 'block' : 'none';
+  }
+
+  function renderOrderSummary() {
+    const cart = getCart();
+    const subtotal = getCartTotal();
+    const gst = Math.round(subtotal * 0.18);
+    const total = subtotal + gst;
+    const items = cart.map(item => {
+      const p = products.find(x => x.id === item.id);
+      if (!p) return '';
+      return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <img src="${p.image}" style="width:52px;height:52px;border-radius:8px;object-fit:cover;" onerror="this.src='https://via.placeholder.com/52'"/>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:600;">${p.name}</div><div style="font-size:12px;color:var(--text-muted);">Qty: ${item.qty}</div></div>
+        <div style="font-weight:700;font-size:14px;">₹${(p.price*item.qty).toLocaleString()}</div>
+      </div>`;
+    }).join('');
+    document.getElementById('orderItems').innerHTML = items || '<p style="color:var(--text-muted);font-size:14px;">No items in cart</p>';
+    document.getElementById('summSubtotal').textContent = '₹' + subtotal.toLocaleString();
+    document.getElementById('summGst').textContent = '₹' + gst.toLocaleString();
+    document.getElementById('summTotal').textContent = '₹' + total.toLocaleString();
+  }
+
+  function placeOrder() {
+    const orderId = Math.floor(Math.random() * 900000 + 100000);
+    document.getElementById('orderId').textContent = orderId;
+    document.getElementById('successModal').classList.add('show');
+    localStorage.removeItem('bluemart_cart');
+    updateCartCount();
+  }
+
+  renderOrderSummary();
+</script>
+</body>
+</html>

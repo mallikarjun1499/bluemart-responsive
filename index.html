@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BlueMart – Shop Everything You Love</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    .trending-slider-wrap { padding: 0 24px; }
+    .hero-trust { display:flex; gap:32px; margin-top:40px; flex-wrap:wrap; }
+    .trust-item { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; color:var(--text-muted); }
+    .trust-icon { width:36px;height:36px; background:rgba(0,162,240,0.1); border-radius:10px; display:flex;align-items:center;justify-content:center;font-size:18px;}
+    .banner-grid { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    .banner-card { border-radius:var(--radius-xl);overflow:hidden;position:relative;padding:40px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end; }
+    .banner-card img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+    .banner-card-content { position:relative;z-index:1; }
+    .banner-card::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.55),rgba(0,0,0,0.1));z-index:0; }
+    .banner-tag { background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);color:white;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:50px;display:inline-block;margin-bottom:10px;border:1px solid rgba(255,255,255,0.2); }
+    .banner-title { color:white;font-family:'Syne',sans-serif;font-size:24px;font-weight:800;line-height:1.2;margin-bottom:6px; }
+    .banner-sub { color:rgba(255,255,255,0.8);font-size:13px;margin-bottom:16px; }
+    @media(max-width:640px){.banner-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <span class="nav-logo-text">BlueMart</span>
+    </a>
+    <div class="nav-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7a99" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search for products, brands…"/>
+      <button class="nav-search-btn">Search</button>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="pages/listing.html" class="nav-link">Products</a>
+      <a href="pages/admin.html" class="nav-link">Admin</a>
+      <a href="pages/vendor.html" class="nav-link">Vendor</a>
+    </div>
+    <a href="pages/cart.html" class="nav-cart-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart
+      <span class="cart-badge">0</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="pages/listing.html" class="nav-link">Products</a>
+    <a href="pages/cart.html" class="nav-link">Cart</a>
+    <a href="pages/admin.html" class="nav-link">Admin</a>
+    <a href="pages/vendor.html" class="nav-link">Vendor</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">🔥 Flash Sale – Up to 70% Off Today</div>
+      <h1 class="hero-title">Shop Smarter,<br/>Live <span>Better.</span></h1>
+      <p class="hero-subtitle">Discover millions of products from verified vendors. Premium quality, unbeatable prices, delivered to your doorstep.</p>
+      <div class="hero-btns">
+        <a href="pages/listing.html" class="btn btn-primary btn-lg">
+          Explore Products
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="pages/listing.html" class="btn btn-outline btn-lg">View All Deals</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><div class="trust-icon">🚚</div> Free Shipping</div>
+        <div class="trust-item"><div class="trust-icon">🔒</div> Secure Payments</div>
+        <div class="trust-item"><div class="trust-icon">↩️</div> Easy Returns</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">2M+</div><div class="hero-stat-label">Products</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">50K+</div><div class="hero-stat-label">Vendors</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-card">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=80" alt="Shopping"/>
+        <div class="hero-img-float hero-img-float-1" style="animation:float 4s ease-in-out infinite;">
+          <div style="font-size:24px">📦</div>
+          <div><div style="font-weight:700;font-size:13px;">Order Delivered!</div><div style="font-size:11px;color:var(--text-muted)">Just now · 2 items</div></div>
+        </div>
+        <div class="hero-img-float hero-img-float-2" style="animation:float 5s ease-in-out infinite 1s;">
+          <div style="font-size:24px">⭐</div>
+          <div><div style="font-weight:700;font-size:13px;">Top Rated</div><div style="font-size:11px;color:var(--text-muted)">4.9/5 from 2M+ reviews</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">Browse By</div>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle">Find exactly what you're looking for across our wide range of categories</p>
+    </div>
+    <div class="categories-grid" id="categoriesGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header-row fade-in">
+      <div>
+        <div class="section-tag">Hand-Picked</div>
+        <h2 class="section-title" style="margin-bottom:0">Featured Products</h2>
+      </div>
+      <a href="pages/listing.html" class="btn btn-outline btn-sm">View All →</a>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="banner-grid">
+      <div class="banner-card slide-right">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Watches"/>
+        <div class="banner-card-content">
+          <div class="banner-tag">LIMITED TIME</div>
+          <div class="banner-title">Premium Watches<br/>Up to 60% Off</div>
+          <div class="banner-sub">Shop the finest timepieces</div>
+          <a href="pages/listing.html" class="btn btn-white btn-sm">Shop Now →</a>
+        </div>
+      </div>
+      <div class="banner-card slide-left">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt="Sports"/>
+        <div class="banner-card-content">
+          <div class="banner-tag">NEW ARRIVALS</div>
+          <div class="banner-title">Sports Collection<br/>2025 Edition</div>
+          <div class="banner-sub">Gear up for greatness</div>
+          <a href="pages/listing.html" class="btn btn-white btn-sm">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING SLIDER -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header-row fade-in">
+      <div>
+        <div class="section-tag">🔥 Hot Right Now</div>
+        <h2 class="section-title" style="margin-bottom:0">Trending Products</h2>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="slider-btn slider-btn-prev" id="sliderPrev" style="position:static;transform:none;">‹</button>
+        <button class="slider-btn slider-btn-next" id="sliderNext" style="position:static;transform:none;">›</button>
+      </div>
+    </div>
+    <div class="slider-container">
+      <div class="slider-track" id="sliderTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header-row fade-in">
+      <div>
+        <div class="section-tag">Just In</div>
+        <h2 class="section-title" style="margin-bottom:0">New Arrivals</h2>
+      </div>
+      <a href="pages/listing.html" class="btn btn-outline btn-sm">View All →</a>
+    </div>
+    <div class="products-grid" id="newArrivalsGrid"></div>
+  </div>
+</section>
+
+<!-- FULL PROMO BANNER -->
+<section class="section">
+  <div class="section-inner">
+    <div class="promo-banner fade-in">
+      <div class="promo-banner-content">
+        <div class="promo-tag">🎉 Mega Sale Event</div>
+        <div class="promo-title">Get ₹500 Off<br/>on Your First Order</div>
+        <p class="promo-subtitle">Use code <strong>BLUEMART500</strong> at checkout. Valid for new users only. Limited time offer!</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="pages/listing.html" class="btn btn-white">Shop Now</a>
+          <a href="pages/listing.html" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.3);">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:white;">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-tag">💬 Reviews</div>
+      <h2 class="section-title">What Our Customers Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"BlueMart completely changed how I shop online. The product quality is outstanding and delivery is always on time!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div><div class="testimonial-name">Priya Sharma</div><div class="testimonial-role">Verified Buyer · Delhi</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Amazing discounts and the UI is so smooth! Found everything I needed in one place. Highly recommend to everyone."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div><div class="testimonial-name">Rahul Verma</div><div class="testimonial-role">Verified Buyer · Bangalore</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in delay-3">
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">"The vendor selection is incredible. I run a small business and BlueMart has been a game-changer for procurement."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div><div class="testimonial-name">Anita Patel</div><div class="testimonial-role">Business Owner · Mumbai</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section">
+  <div class="section-inner">
+    <div class="newsletter-section fade-in">
+      <div class="section-tag">📬 Stay Updated</div>
+      <h2 class="section-title">Get Exclusive Deals First</h2>
+      <p class="section-subtitle">Subscribe to our newsletter and never miss a flash sale or new arrival!</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address…"/>
+        <button class="btn btn-primary" onclick="showToast('🎉 Welcome to BlueMart! Check your inbox.')">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <span class="footer-logo-text">Blue<span style="color:var(--primary-light)">Mart</span></span>
+        </div>
+        <p>Your trusted multivendor marketplace for premium products at unbeatable prices. Shop millions of items from verified sellers across India.</p>
+        <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:8px;font-size:12px;color:rgba(255,255,255,0.5);">🔒 SSL Secured</span>
+          <span style="background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:8px;font-size:12px;color:rgba(255,255,255,0.5);">📦 Fast Shipping</span>
+          <span style="background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:8px;font-size:12px;color:rgba(255,255,255,0.5);">✅ Verified Sellers</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="pages/listing.html">All Products</a></li>
+          <li><a href="pages/listing.html">Electronics</a></li>
+          <li><a href="pages/listing.html">Fashion</a></li>
+          <li><a href="pages/listing.html">Groceries</a></li>
+          <li><a href="pages/listing.html">Accessories</a></li>
+          <li><a href="pages/listing.html">Flash Sales</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Account</div>
+        <ul class="footer-links">
+          <li><a href="#">My Profile</a></li>
+          <li><a href="pages/cart.html">My Cart</a></li>
+          <li><a href="#">My Orders</a></li>
+          <li><a href="#">Wishlist</a></li>
+          <li><a href="pages/vendor.html">Sell on BlueMart</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2025 BlueMart Technologies Pvt. Ltd. All rights reserved.</div>
+      <div class="footer-socials">
+        <a class="footer-social" href="#" title="Facebook">f</a>
+        <a class="footer-social" href="#" title="Twitter">𝕏</a>
+        <a class="footer-social" href="#" title="Instagram">📸</a>
+        <a class="footer-social" href="#" title="YouTube">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Render categories
+  const catGrid = document.getElementById('categoriesGrid');
+  catGrid.innerHTML = categories.map(c => `
+    <div class="category-card fade-in" onclick="window.location='pages/listing.html?cat=${c.name}'">
+      <img src="${c.image}" alt="${c.name}" loading="lazy"/>
+      <div class="category-overlay">
+        <div class="category-icon">${c.icon}</div>
+        <div class="category-name">${c.name}</div>
+        <div class="category-count">${c.count.toLocaleString()} products</div>
+      </div>
+    </div>`).join('');
+
+  // Featured products (first 8)
+  const featuredGrid = document.getElementById('featuredGrid');
+  featuredGrid.innerHTML = products.slice(0, 8).map(p => renderProductCard(p, 'slide-up')).join('');
+
+  // New Arrivals (last 4 with "New" or random)
+  const newGrid = document.getElementById('newArrivalsGrid');
+  newGrid.innerHTML = [products[3],products[7],products[12],products[15]].map(p => renderProductCard(p, 'fade-in')).join('');
+
+  // Trending slider
+  const sliderTrack = document.getElementById('sliderTrack');
+  const trendingProds = [products[5],products[0],products[12],products[6],products[2],products[13],products[1],products[9]];
+  sliderTrack.innerHTML = trendingProds.map(p => renderProductCard(p)).join('');
+
+  let sliderPos = 0;
+  const cardW = 304; // 280 + 24 gap
+  document.getElementById('sliderNext').onclick = () => {
+    const max = sliderTrack.scrollWidth - sliderTrack.parentElement.offsetWidth;
+    sliderPos = Math.min(sliderPos + cardW * 2, max);
+    sliderTrack.style.transform = `translateX(-${sliderPos}px)`;
+  };
+  document.getElementById('sliderPrev').onclick = () => {
+    sliderPos = Math.max(sliderPos - cardW * 2, 0);
+    sliderTrack.style.transform = `translateX(-${sliderPos}px)`;
+  };
+
+  document.addEventListener('DOMContentLoaded', initScrollAnimations);
+</script>
+<script id="finalfix">
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (toggleBtn && mobileMenu) {
+      toggleBtn.onclick = () => {
+        mobileMenu.classList.toggle('open');
+      };
+    }
+  });
+</script>
+</body>
+</html>

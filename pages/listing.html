@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – BlueMart</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    .sort-bar { display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px; }
+    .sort-left { font-size:14px;color:var(--text-muted); }
+    .sort-left strong { color:var(--text); }
+    .sort-select { padding:10px 16px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;color:var(--text);outline:none;background:white;cursor:pointer; }
+    .sort-select:focus { border-color:var(--primary); }
+    .filter-tag { display:inline-flex;align-items:center;gap:6px;background:rgba(0,162,240,0.1);color:var(--primary);padding:6px 14px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer; }
+    .filter-tag:hover { background:rgba(0,162,240,0.2); }
+    .rating-filter { display:flex;flex-direction:column;gap:8px; }
+    .rating-row { display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;padding:4px 0; }
+    .rating-row input { accent-color:var(--primary); }
+    .rating-row .stars { color:#fbbf24;font-size:14px; }
+    .search-bar-page { display:flex;align-items:center;gap:10px;background:white;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 16px;margin-bottom:24px; }
+    .search-bar-page input { flex:1;border:none;outline:none;font-family:inherit;font-size:14px;color:var(--text); }
+    .mobile-filter-btn { display:none;background:white;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 18px;font-family:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px; }
+    @media(max-width:1024px){.listing-layout{grid-template-columns:1fr!important;} .filter-sidebar{display:none;} .filter-sidebar.show{display:block;}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+      <span class="nav-logo-text">BlueMart</span>
+    </a>
+    <div class="nav-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7a99" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="navSearchInput" placeholder="Search for products, brands…"/>
+      <button class="nav-search-btn" onclick="applySearch()">Search</button>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="listing.html" class="nav-link active">Products</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+      <a href="vendor.html" class="nav-link">Vendor</a>
+    </div>
+    <a href="cart.html" class="nav-cart-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <span class="cart-badge">0</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+  <div id="mobileMenu">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="listing.html" class="nav-link">Products</a>
+    <a href="cart.html" class="nav-link">Cart</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1 class="page-header-title">All Products</h1>
+  <div class="breadcrumb"><a href="../index.html">Home</a> / Products</div>
+</div>
+
+<section class="section" style="padding-top:40px;">
+  <div class="section-inner">
+    <div class="listing-layout" style="grid-template-columns:260px 1fr;display:grid;gap:32px;">
+
+      <!-- FILTER SIDEBAR -->
+      <aside class="filter-sidebar" id="filterSidebar">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <span style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;">Filters</span>
+          <button onclick="clearFilters()" style="background:none;border:none;color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;">Clear All</button>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-title">Category</div>
+          <label class="filter-option"><input type="checkbox" value="Electronics" onchange="applyFilters()"> Electronics <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">6</span></label>
+          <label class="filter-option"><input type="checkbox" value="Fashion" onchange="applyFilters()"> Fashion <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">4</span></label>
+          <label class="filter-option"><input type="checkbox" value="Groceries" onchange="applyFilters()"> Groceries <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">2</span></label>
+          <label class="filter-option"><input type="checkbox" value="Accessories" onchange="applyFilters()"> Accessories <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">4</span></label>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-title">Price Range</div>
+          <input type="range" class="price-slider" min="0" max="90000" value="90000" id="priceRange" oninput="updatePriceLabel(this.value);applyFilters()"/>
+          <div class="price-labels"><span>₹0</span><span id="priceLabel">₹90,000</span></div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-title">Rating</div>
+          <div class="rating-filter">
+            <label class="rating-row"><input type="radio" name="rating" value="4.5" onchange="applyFilters()"><span class="stars">★★★★★</span> 4.5+</label>
+            <label class="rating-row"><input type="radio" name="rating" value="4.0" onchange="applyFilters()"><span class="stars">★★★★☆</span> 4.0+</label>
+            <label class="rating-row"><input type="radio" name="rating" value="3.5" onchange="applyFilters()"><span class="stars">★★★½☆</span> 3.5+</label>
+            <label class="rating-row"><input type="radio" name="rating" value="0" checked onchange="applyFilters()">All Ratings</label>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-title">Discount</div>
+          <label class="filter-option"><input type="checkbox" value="10" onchange="applyFilters()"> 10% or more</label>
+          <label class="filter-option"><input type="checkbox" value="25" onchange="applyFilters()"> 25% or more</label>
+          <label class="filter-option"><input type="checkbox" value="40" onchange="applyFilters()"> 40% or more</label>
+        </div>
+      </aside>
+
+      <!-- PRODUCTS AREA -->
+      <div>
+        <div class="search-bar-page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7a99" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search products…" oninput="applyFilters()"/>
+        </div>
+
+        <div class="sort-bar">
+          <div class="sort-left">Showing <strong id="productCount">16</strong> products</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="mobile-filter-btn" onclick="document.getElementById('filterSidebar').classList.toggle('show')">⚙️ Filters</button>
+            <select class="sort-select" onchange="applySort(this.value)">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="discount">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+        <div id="noResults" style="display:none;text-align:center;padding:80px 20px;color:var(--text-muted);">
+          <div style="font-size:48px;margin-bottom:16px;">🔍</div>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">No products found</h3>
+          <p>Try adjusting your filters or search terms</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="margin-top:40px;">
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border:none;padding:0;">
+      <div class="footer-bottom-text">© 2025 BlueMart Technologies Pvt. Ltd.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="../index.html" style="color:rgba(255,255,255,0.5);font-size:13px;text-decoration:none;">Home</a>
+        <a href="cart.html" style="color:rgba(255,255,255,0.5);font-size:13px;text-decoration:none;">Cart</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script>
+  let currentProducts = [...products];
+  let sortMode = 'default';
+
+  function renderProducts(list) {
+    const grid = document.getElementById('productsGrid');
+    const noRes = document.getElementById('noResults');
+    document.getElementById('productCount').textContent = list.length;
+    if (list.length === 0) { grid.innerHTML = ''; noRes.style.display = 'block'; return; }
+    noRes.style.display = 'none';
+    grid.innerHTML = list.map(p => renderProductCard(p, 'fade-in')).join('');
+    setTimeout(initScrollAnimations, 50);
+  }
+
+  function applyFilters() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const cats = [...document.querySelectorAll('.filter-section input[type=checkbox]:checked')].map(cb => cb.value);
+    const maxPrice = parseInt(document.getElementById('priceRange').value);
+    const minRating = parseFloat(document.querySelector('input[name=rating]:checked')?.value || 0);
+
+    let filtered = products.filter(p => {
+      if (search && !p.name.toLowerCase().includes(search) && !p.category.toLowerCase().includes(search)) return false;
+      if (cats.length && cats.some(c => !isNaN(c))) {
+        // discount filter applied separately below
+      } else if (cats.length && !cats.includes(p.category)) return false;
+      if (p.price > maxPrice) return false;
+      if (p.rating < minRating) return false;
+      return true;
+    });
+    applySort(sortMode, filtered);
+  }
+
+  function applySort(mode, list = null) {
+    sortMode = mode;
+    if (!list) list = [...products].filter(p => {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const cats = [...document.querySelectorAll('.filter-section input[type=checkbox]:checked')].map(cb => cb.value).filter(c => isNaN(c));
+      const maxPrice = parseInt(document.getElementById('priceRange').value);
+      const minRating = parseFloat(document.querySelector('input[name=rating]:checked')?.value || 0);
+      if (search && !p.name.toLowerCase().includes(search) && !p.category.toLowerCase().includes(search)) return false;
+      if (cats.length && !cats.includes(p.category)) return false;
+      if (p.price > maxPrice) return false;
+      if (p.rating < minRating) return false;
+      return true;
+    });
+    if (mode === 'price-asc') list.sort((a,b) => a.price - b.price);
+    else if (mode === 'price-desc') list.sort((a,b) => b.price - a.price);
+    else if (mode === 'rating') list.sort((a,b) => b.rating - a.rating);
+    else if (mode === 'discount') list.sort((a,b) => b.discount - a.discount);
+    renderProducts(list);
+  }
+
+  function updatePriceLabel(val) {
+    document.getElementById('priceLabel').textContent = '₹' + parseInt(val).toLocaleString();
+  }
+
+  function clearFilters() {
+    document.querySelectorAll('.filter-section input[type=checkbox]').forEach(cb => cb.checked = false);
+    document.getElementById('priceRange').value = 90000;
+    document.getElementById('priceLabel').textContent = '₹90,000';
+    document.querySelector('input[name=rating][value="0"]').checked = true;
+    document.getElementById('searchInput').value = '';
+    applySort('default', [...products]);
+  }
+
+  function applySearch() {
+    applyFilters();
+  }
+
+  // Check URL params for category filter
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('cat');
+  if (catParam) {
+    const cb = document.querySelector(`.filter-option input[value="${catParam}"]`);
+    if (cb) { cb.checked = true; }
+  }
+
+  renderProducts(products);
+</script>
+</body>
+</html>

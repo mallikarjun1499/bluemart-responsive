@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product – BlueMart</title>
+  <link rel="stylesheet" href="../css/styles.css"/>
+  <style>
+    .detail-section { padding:40px 0 80px; }
+    .tab-bar { display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:32px; }
+    .tab { padding:12px 24px;font-size:14px;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--transition); }
+    .tab.active,.tab:hover { color:var(--primary);border-bottom-color:var(--primary); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .review-card { background:var(--bg);border-radius:var(--radius-md);padding:20px;margin-bottom:16px; }
+    .review-header { display:flex;align-items:center;gap:12px;margin-bottom:10px; }
+    .review-avatar { width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-light));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:15px; }
+    .review-meta { flex:1; }
+    .review-name { font-weight:700;font-size:14px; }
+    .review-date { font-size:12px;color:var(--text-muted); }
+    .review-stars { color:#fbbf24;font-size:14px; }
+    .spec-table { width:100%;border-collapse:collapse; }
+    .spec-table tr:nth-child(even) td { background:var(--bg); }
+    .spec-table td { padding:12px 16px;font-size:14px;border-bottom:1px solid var(--border); }
+    .spec-table td:first-child { font-weight:600;width:40%;color:var(--text-muted); }
+    .color-dot { width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:var(--transition); }
+    .color-dot:hover,.color-dot.active { border-color:var(--text);transform:scale(1.1); }
+    .size-btn { padding:8px 16px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition);background:white; }
+    .size-btn:hover,.size-btn.active { border-color:var(--primary);background:rgba(0,162,240,0.08);color:var(--primary); }
+    .qty-big { display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:var(--radius-sm);padding:6px;width:fit-content; }
+    .qty-big-btn { width:40px;height:40px;border:none;background:white;border-radius:8px;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);transition:var(--transition); }
+    .qty-big-btn:hover { background:var(--primary);color:white; }
+    .qty-big-num { font-size:18px;font-weight:800;min-width:36px;text-align:center; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="nav-logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+      <span class="nav-logo-text">BlueMart</span>
+    </a>
+    <div class="nav-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7a99" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search for products, brands…"/>
+      <button class="nav-search-btn">Search</button>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="listing.html" class="nav-link">Products</a>
+    </div>
+    <a href="cart.html" class="nav-cart-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <span class="cart-badge">0</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+  <div id="mobileMenu">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="listing.html" class="nav-link">Products</a>
+    <a href="cart.html" class="nav-link">Cart</a>
+  </div>
+</nav>
+
+<div style="padding-top:90px;"></div>
+
+<section class="section detail-section">
+  <div class="section-inner">
+    <div class="breadcrumb" style="justify-content:flex-start;margin-bottom:32px;">
+      <a href="../index.html">Home</a> /
+      <a href="listing.html">Products</a> /
+      <span id="breadcrumbName" style="color:var(--text);">Product</span>
+    </div>
+
+    <div class="detail-grid" id="detailGrid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- TABS -->
+    <div style="margin-top:60px;">
+      <div class="tab-bar">
+        <div class="tab active" onclick="showTab('description',this)">Description</div>
+        <div class="tab" onclick="showTab('specs',this)">Specifications</div>
+        <div class="tab" onclick="showTab('reviews',this)">Reviews (48)</div>
+      </div>
+
+      <div class="tab-panel active" id="tab-description">
+        <p style="font-size:15px;line-height:1.8;color:var(--text-muted);max-width:700px;" id="productDesc">
+          This premium product is crafted for those who demand quality and performance. Designed with precision engineering and premium materials, it delivers an unparalleled experience. Whether for work or play, this product adapts to your lifestyle seamlessly.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:28px;">
+          <div style="background:var(--bg);border-radius:var(--radius-md);padding:20px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px;">🏆</div>
+            <div style="font-weight:700;font-size:14px;">Award Winning</div>
+            <div style="font-size:12px;color:var(--text-muted);">Best Product 2024</div>
+          </div>
+          <div style="background:var(--bg);border-radius:var(--radius-md);padding:20px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px;">🔒</div>
+            <div style="font-weight:700;font-size:14px;">1 Year Warranty</div>
+            <div style="font-size:12px;color:var(--text-muted);">Full coverage</div>
+          </div>
+          <div style="background:var(--bg);border-radius:var(--radius-md);padding:20px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px;">✅</div>
+            <div style="font-weight:700;font-size:14px;">Certified Quality</div>
+            <div style="font-size:12px;color:var(--text-muted);">ISO Certified</div>
+          </div>
+          <div style="background:var(--bg);border-radius:var(--radius-md);padding:20px;text-align:center;">
+            <div style="font-size:28px;margin-bottom:8px;">🚚</div>
+            <div style="font-weight:700;font-size:14px;">Free Delivery</div>
+            <div style="font-size:12px;color:var(--text-muted);">2-3 business days</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-specs">
+        <table class="spec-table">
+          <tr><td>Brand</td><td>BlueMart Premium</td></tr>
+          <tr><td>Model</td><td>2025 Edition</td></tr>
+          <tr><td>Color</td><td>Multiple Options</td></tr>
+          <tr><td>Warranty</td><td>1 Year Manufacturer Warranty</td></tr>
+          <tr><td>Country of Origin</td><td>India</td></tr>
+          <tr><td>Weight</td><td>350g</td></tr>
+          <tr><td>Dimensions</td><td>20 × 15 × 5 cm</td></tr>
+          <tr><td>Material</td><td>Premium Grade Composite</td></tr>
+          <tr><td>Certifications</td><td>BIS, CE, ISO 9001</td></tr>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="tab-reviews">
+        <div style="display:flex;gap:40px;margin-bottom:32px;flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-family:'Syne',sans-serif;font-size:56px;font-weight:800;color:var(--text);" id="avgRating">4.5</div>
+            <div style="color:#fbbf24;font-size:24px;">★★★★½</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">out of 5</div>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:13px;min-width:30px;">5 ★</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:65%;height:100%;background:#fbbf24;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-muted);">65%</span></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:13px;min-width:30px;">4 ★</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:22%;height:100%;background:#fbbf24;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-muted);">22%</span></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:13px;min-width:30px;">3 ★</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:8%;height:100%;background:#fbbf24;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-muted);">8%</span></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span style="font-size:13px;min-width:30px;">2 ★</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:3%;height:100%;background:#fbbf24;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-muted);">3%</span></div>
+            <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:13px;min-width:30px;">1 ★</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:2%;height:100%;background:#fbbf24;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-muted);">2%</span></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-header"><div class="review-avatar">S</div><div class="review-meta"><div class="review-name">Sanjay Mehta</div><div class="review-date">March 2025 · Verified Purchase</div></div><div class="review-stars">★★★★★</div></div>
+          <p style="font-size:14px;line-height:1.7;color:var(--text);">Absolutely love this product. Build quality is top notch and performance exceeded my expectations. Would highly recommend!</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header"><div class="review-avatar">D</div><div class="review-meta"><div class="review-name">Deepika Raj</div><div class="review-date">February 2025 · Verified Purchase</div></div><div class="review-stars">★★★★☆</div></div>
+          <p style="font-size:14px;line-height:1.7;color:var(--text);">Great value for money. Delivery was fast and packaging was secure. Minor issue with setup but support team was helpful.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header"><div class="review-avatar">K</div><div class="review-meta"><div class="review-name">Kavita Nair</div><div class="review-date">January 2025 · Verified Purchase</div></div><div class="review-stars">★★★★★</div></div>
+          <p style="font-size:14px;line-height:1.7;color:var(--text);">This is my second purchase from BlueMart and both times I've been impressed. Excellent quality, fast shipping, great price!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <div style="margin-top:60px;">
+      <div class="section-header-row">
+        <div><div class="section-tag">You Might Like</div><h2 class="section-title" style="margin-bottom:0;">Related Products</h2></div>
+        <a href="listing.html" class="btn btn-outline btn-sm">View All →</a>
+      </div>
+      <div class="products-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-bottom" style="border:none;padding:0;">
+      <div class="footer-bottom-text">© 2025 BlueMart Technologies Pvt. Ltd.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script>
+  function showTab(name, el) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    el.classList.add('active');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id')) || 1;
+  const product = products.find(p => p.id === id) || products[0];
+
+  document.title = product.name + ' – BlueMart';
+  document.getElementById('breadcrumbName').textContent = product.name;
+  document.getElementById('avgRating').textContent = product.rating;
+
+  let qty = 1;
+  const detail = document.getElementById('detailGrid');
+  detail.innerHTML = `
+    <div class="detail-imgs slide-right">
+      <img class="detail-main-img" src="${product.image}" alt="${product.name}" id="mainImg"/>
+      <div class="detail-thumbs">
+        ${[product.image, ...products.filter(p=>p.category===product.category&&p.id!==product.id).slice(0,3).map(p=>p.image)].map((img,i) => `
+          <img class="detail-thumb ${i===0?'active':''}" src="${img}" onclick="switchImg(this,'${img}')" loading="lazy"/>
+        `).join('')}
+      </div>
+    </div>
+    <div class="slide-left">
+      <div class="detail-category">${product.category}</div>
+      <h1 class="detail-title">${product.name}</h1>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div class="product-rating" style="font-size:16px;">${renderStars(product.rating)}</div>
+        <span style="font-size:13px;color:var(--text-muted);">(${product.reviews.toLocaleString()} reviews)</span>
+        <span style="background:#dcfce7;color:#16a34a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;">In Stock</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
+        <span class="detail-price">₹${product.price.toLocaleString()}</span>
+        <span class="detail-original">₹${product.originalPrice.toLocaleString()}</span>
+        <span class="detail-discount">${product.discount}% OFF</span>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius-md);padding:16px;margin-bottom:24px;font-size:13px;color:#16a34a;font-weight:600;">
+        🎉 You save ₹${(product.originalPrice - product.price).toLocaleString()} on this order!
+      </div>
+      <div style="margin-bottom:20px;">
+        <div style="font-weight:700;font-size:13px;margin-bottom:12px;">Color</div>
+        <div style="display:flex;gap:10px;">
+          <div class="color-dot active" style="background:#00a2f0;" title="Blue"></div>
+          <div class="color-dot" style="background:#1a2744;" title="Navy"></div>
+          <div class="color-dot" style="background:#ef4444;" title="Red"></div>
+          <div class="color-dot" style="background:#22c55e;" title="Green"></div>
+        </div>
+      </div>
+      <div style="margin-bottom:24px;">
+        <div style="font-weight:700;font-size:13px;margin-bottom:12px;">Quantity</div>
+        <div class="qty-big">
+          <button class="qty-big-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-big-num" id="detailQty">1</span>
+          <button class="qty-big-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;">
+        <button class="btn btn-primary btn-lg" onclick="addToCart(${product.id}, qty); window.location='cart.html';" style="flex:1;min-width:180px;justify-content:center;">
+          🛒 Add to Cart
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="showToast('❤️ Added to Wishlist!');" style="flex:1;min-width:180px;justify-content:center;">
+          ♥ Wishlist
+        </button>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px;">
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;"><span style="font-size:20px;">🚚</span> Free Delivery</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;"><span style="font-size:20px;">↩️</span> Easy Returns</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;"><span style="font-size:20px;">🔒</span> Secure Pay</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;"><span style="font-size:20px;">✅</span> Genuine Product</div>
+      </div>
+    </div>`;
+
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(qty + delta, product.stock));
+    document.getElementById('detailQty').textContent = qty;
+  }
+
+  function switchImg(el, src) {
+    document.getElementById('mainImg').src = src;
+    document.querySelectorAll('.detail-thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Color dots
+  document.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', function() {
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Related
+  const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+  document.getElementById('relatedGrid').innerHTML = related.map(p => renderProductCard(p, 'fade-in')).join('');
+</script>
+</body>
+</html>
